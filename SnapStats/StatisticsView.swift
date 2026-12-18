@@ -32,8 +32,11 @@ struct StatisticsView: View {
                             }
                         }
                         .padding()
-                        .background(.ultraThinMaterial)
-                        .clipShape(RoundedRectangle(cornerRadius: 25.0))
+                        .background {
+                            RoundedRectangle(cornerRadius: 25.0)
+                                .fill(.ultraThinMaterial)
+                            
+                        }
                         
                         Grid (verticalSpacing: 10){
                             Text("Averages")
@@ -69,13 +72,12 @@ struct StatisticsView: View {
                                         HStack{
                                             VStack{
                                                 Text("Team\nStats")
-                                                    .font(.title2)
+                                                    .font(.title3)
                                                     .fontWeight(.semibold)
                                                     .foregroundStyle(.blue)
                                                     .multilineTextAlignment(.leading)
+                                                    .padding()
                                             }
-                                            .padding()
-                                            .padding(.trailing, geo.size.width * 0.09)
                                             Spacer()
                                             
                                             Image(systemName: "chevron.right")
@@ -96,11 +98,11 @@ struct StatisticsView: View {
                                         HStack{
                                             VStack{
                                                 Text("Advanced\nStats")
-                                                    .font(.title2)
+                                                    .font(.title3)
                                                     .fontWeight(.semibold)
                                                     .foregroundStyle(.white)
                                                     .multilineTextAlignment(.leading)
-                                                    .padding(.leading)
+                                                    .padding()
                                             }
                                             Spacer()
                                             
@@ -125,11 +127,11 @@ struct StatisticsView: View {
                                         HStack{
                                             VStack{
                                                 Text("Statistical\nCharts")
-                                                    .font(.title2)
+                                                    .font(.title3)
                                                     .fontWeight(.semibold)
                                                     .foregroundStyle(.white)
                                                     .multilineTextAlignment(.leading)
-                                                    .padding(.leading)
+                                                    .padding()
                                             }
                                             Spacer()
                                             
@@ -155,9 +157,8 @@ struct StatisticsView: View {
                                                     .fontWeight(.semibold)
                                                     .foregroundStyle(.white)
                                                     .multilineTextAlignment(.leading)
-                                                    .padding(.leading)
+                                                    .padding()
                                             }
-                                            .padding()
                                             Spacer()
                                             
                                             Image(systemName: "chevron.right")

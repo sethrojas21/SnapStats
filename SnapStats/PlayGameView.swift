@@ -10,6 +10,7 @@ import SwiftData
 
 struct PlayGameView: View {
     @EnvironmentObject var router: Router
+    @StateObject private var countdownTimer = CountdownTimer(minutes: 20)
     var inputGameObject: InputGameObject
     var team: TeamModel
     
@@ -47,6 +48,12 @@ struct PlayGameView: View {
     
     let circleWidthMultipler = 0.2
     let circleFont: Font = .title2
+    
+    var formattedTime: String {
+        let minutes = countdownTimer.timeRemaining / 60
+        let seconds = countdownTimer.timeRemaining % 60
+        return String(format: "%02d:%02d", minutes, seconds)
+    }
     
     
     var body: some View {
@@ -121,18 +128,18 @@ struct PlayGameView: View {
                             .foregroundStyle(.clear)
                             .frame(width: geo.size.width * 0.125, height: geo.size.height * 0.1)
                             .overlay {
-                                Text(duration)
-                                    .onReceive(timer, perform: { _ in
-                                        var delta = timeRemaining.timeIntervalSince(Date())
-                                        if delta <= 0 {
-                                            delta = 0
-                                            game.userEndOfQuarterScore[0] = game.totalUserPoints(team: team)
-                                            game.oppEndOfQuarterScore[0] = game.totalOppPoints()
-//                                            game.endOfQuarterScore[0][0] = game.totalUserPoints(team: team)
-                                            timer.upstream.connect().cancel()
-                                        }
-                                        duration = durationFormatter.string(from: delta) ?? "---"
-                                    })
+                                Text(formattedTime)
+//                                    .onReceive(timer, perform: { _ in
+//                                        var delta = timeRemaining.timeIntervalSince(Date())
+//                                        if delta <= 0 {
+//                                            delta = 0
+//                                            game.userEndOfQuarterScore[0] = game.totalUserPoints(team: team)
+//                                            game.oppEndOfQuarterScore[0] = game.totalOppPoints()
+////                                            game.endOfQuarterScore[0][0] = game.totalUserPoints(team: team)
+//                                            timer.upstream.connect().cancel()
+//                                        }
+//                                        duration = durationFormatter.string(from: delta) ?? "---"
+//                                    })
                             }
 
                     }
@@ -219,6 +226,43 @@ struct PlayGameView: View {
         return formatter
     }()
 }
+
+class CountdownTimer: ObservableObject {
+    @Published var timeRemaining: Int
+    private var timer: DispatchSourceTimer?
+
+    init(minutes: Int) {
+        self.timeRemaining = minutes * 60
+        startTimer()
+    }
+
+    func startTimer() {
+        let queue = DispatchQueue(label: "com.timer.queue")
+        timer = DispatchSource.makeTimerSource(queue: queue)
+        timer?.schedule(deadline: .now(), repeating: 1.0)
+        timer?.setEventHandler { [weak self] in
+            guard let self = self else { return }
+            if self.timeRemaining > 0 {
+                DispatchQueue.main.async {
+                    self.timeRemaining -= 1
+                }
+            } else {
+                self.timer?.cancel()
+            }
+        }
+        timer?.resume()
+    }
+
+    func stopTimer() {
+        timer?.cancel()
+        timer = nil
+    }
+
+    deinit {
+        stopTimer()
+    }
+}
+
 
 
 #Preview {

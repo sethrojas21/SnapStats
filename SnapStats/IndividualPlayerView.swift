@@ -52,7 +52,7 @@ struct IndividualPlayerView: View {
                             }
                             .font(.headline)
                         }
-                        .padding(.leading)
+                        .padding(.trailing)
                         .font(.largeTitle)
                         Spacer()
                     }
@@ -155,9 +155,12 @@ struct IndividualPlayerView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 25.0))
                         }
                         .padding()
-                        .background(.ultraThinMaterial)
-                        
-                        .clipShape(RoundedRectangle(cornerRadius: 25.0))
+                        .background {
+                            RoundedRectangle(cornerRadius: 25.0)
+                                .fill(.ultraThinMaterial)
+                            
+                        }
+                        .padding(.horizontal)
                         
                     }
                     
@@ -184,9 +187,12 @@ struct IndividualPlayerView: View {
                         }
                         .padding()
                     }
+                    .background {
+                        RoundedRectangle(cornerRadius: 25.0)
+                            .fill(.ultraThinMaterial)
+                        
+                    }
                     .padding()
-                    .background(.ultraThinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 25.0))
                     
                 }
             }
